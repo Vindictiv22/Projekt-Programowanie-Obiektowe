@@ -1,17 +1,15 @@
-# projekt_programowanie_obiektowe
+# Aplikacja - Planer Treningów
 
-A new Flutter project.
+Aplikacja służąca do śledzenia swoich postępów na siłowni, tworzenia planów treningowych poprzez dobór ćwiczeń z bazy ćwiczeń.
 
-## Getting Started
+## Testy
 
-This project is a starting point for a Flutter application.
+## Diagram Klas
 
-A few resources to get you started if this is your first Flutter project:
+## Mapa koncepcji obiektowych
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Rejestr użycia LLM
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+| Plik / fragment | Narzędzie | Do czego użyto i jak zweryfikowano |
+| :--- | :--- | :--- |
+| `.github/workflows/ci.yml` | Gemini | Doradztwo przy składni YAML, poprawa komendy budowania APK i konfiguracji publikacji w GitHub Releases; zweryfikowano uruchomieniem w GitHub Actions. |
