@@ -5,6 +5,13 @@ class BlednyCiezar implements Exception {
   }
 }
 
+class BlednyCzas implements Exception {
+  @override
+  String toString(){
+    return "wpisz dodatni ciezar";
+  }
+}
+
 class BledneSerie implements Exception {
   @override
   String toString(){

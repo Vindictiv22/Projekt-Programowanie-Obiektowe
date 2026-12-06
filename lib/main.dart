@@ -1,5 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'domain'
+import 'domain/cwiczenia.dart';
+import 'domain/wyjatki.dart';
+
+
 void main() {
   runApp(const MyApp());
 }
