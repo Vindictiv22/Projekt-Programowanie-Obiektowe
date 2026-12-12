@@ -16,35 +16,35 @@ jobs:
 
     steps:
     - name: Checkout code
-      uses: actions/checkout@v6
+      uses: actions/checkout@v6 #pobiera kod z gita
 
     - name: Set up Flutter
-      uses: subosito/flutter-action@v2
+      uses: subosito/flutter-action@v2 #pobiera flutter
       with:
-        channel: 'stable'
+        channel: 'stable' #bierze zatwierdzona wersje fluttera
 
     - name: Install dependencies
-      run: flutter pub get
+      run: flutter pub get #pobiera biblioteki, run bo to komenda terminalowa a nie od gita
 
     - name: Setup Java
-      uses: actions/setup-java@v5
+      uses: actions/setup-java@v5 #pobiera jave do stworzeniua pliku .apk
       with:
         distribution: 'temurin'
         java-version: '17'
         
     - name: Run tests
-      run: flutter test
+      run: flutter test #znowu terminalowo biegna testy fluttera
 
     - name: Build APK
       if: startsWith(github.ref, 'refs/tags/v')
-      run: flutter build apk --release
+      run: flutter build apk --release #dla taga wypuszcza wersje
 
     - name: Rename APK
       if: startsWith(github.ref, 'refs/tags/v')
-      run: mv build/app/outputs/flutter-apk/app-release.apk build/app/outputs/flutter-apk/planer-treningow-${GITHUB_REF_NAME}.apk
+      run: mv build/app/outputs/flutter-apk/app-release.apk build/app/outputs/flutter-apk/planer-treningow-${GITHUB_REF_NAME}.apk #tez dla taga, rusza apk do mojego folderu i zmienia mu nazwe
 
     - name: Create Release
       if: startsWith(github.ref, 'refs/tags/v')
-      uses: softprops/action-gh-release@v2
+      uses: softprops/action-gh-release@v2 #tworzy release dla taga
       with:
-        files: build/app/outputs/flutter-apk/planer-treningow-${{ github.ref_name }}.apk
+        files: build/app/outputs/flutter-apk/planer-treningow-${{ github.ref_name }}.apk # który plik ma być w release
