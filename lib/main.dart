@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'domain/cwiczenia.dart';
 import 'screens/ekran_tworzy_plan.dart';
-
+import 'domain/plany.dart';
 void main() {
   runApp(const MyApp());
 }
@@ -44,19 +44,7 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  int _counter = 0;
-
-  void _incrementCounter() {
-    setState(() {
-      _counter++;
-    });
-  }
-  void _decrementCounter() {
-    setState(() {
-      _counter--;
-    });    
-  }
-
+  List<Plan> plany = [];
   @override
   Widget build(BuildContext context) {
     // This method is rerun every time setState is called, for instance as done
@@ -69,14 +57,15 @@ class _MyHomePageState extends State<MyHomePage> {
       appBar: AppBar(title: const Text('Planer Treningów')),
       body: Center(
         // 2. ELEMENT DO KLIKNIĘCIA (np. przycisk)
-        child: Row( //-----------------------------------------dodawanie planu
+        child: 
+        Padding(padding: EdgeInsets.all(10),child: Row( //-----------------------------------------dodawanie planu
           children: [
             ElevatedButton(
               style: ElevatedButton.styleFrom(fixedSize: Size(60, 60), shape: RoundedRectangleBorder(borderRadius: BorderRadiusGeometry.circular(20))),
               onPressed: () {
                 // 3. ZMIANA NA DRUGI EKRAN PO KLIKNIĘCIU:
                 Navigator.push(
-                  context,
+                  context, 
                   MaterialPageRoute(
                     builder: (context) => const TworzyPlan(),
                   ),
@@ -88,7 +77,7 @@ class _MyHomePageState extends State<MyHomePage> {
 
           ],
         ),
-      ),
+      ),)
     );
   }
 }

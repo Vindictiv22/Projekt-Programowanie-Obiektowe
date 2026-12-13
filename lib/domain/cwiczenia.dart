@@ -17,15 +17,23 @@ abstract class Cwiczenie  {
 }
 
 class CwiczenieSilowe extends Cwiczenie {
-  double _ciezar;
-  CwiczenieSilowe(String nazwa, int liczbaSerii, this._ciezar): super(nazwa, liczbaSerii){
+  final List<double> _ciezary = [];
+  int _liczbaPowtorzen;
+  CwiczenieSilowe(String nazwa, int liczbaSerii, this._liczbaPowtorzen): super(nazwa, liczbaSerii){
     
-    if (_ciezar<=0) {
-      throw BlednyCiezar();
+    if (_liczbaPowtorzen<=0) {
+      throw BlednePowtorzenia();
     }
   }
-    double get ciezar =>_ciezar;
-    @override String get opis => '$_liczbaSerii serie x $_ciezar kg';
+  int get liczbaPowtorzen => _liczbaPowtorzen;
+  List<double> get ciezar =>_ciezary;
+  void addCiezar(double c) {
+    if (c<=0) {
+      throw BlednyCiezar();
+    }
+    _ciezary.add(c);
+  }
+  @override String get opis => '$_liczbaSerii serie x $_liczbaPowtorzen powtórzeń';
 }
 
 class CwiczenieCzasowe extends Cwiczenie {

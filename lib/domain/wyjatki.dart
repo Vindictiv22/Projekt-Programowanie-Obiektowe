@@ -21,6 +21,13 @@ class BledneSerie implements Exception {
   }
 }
 
+class BlednePowtorzenia implements Exception {
+  @override
+  String toString(){
+    return "wpisz dodatnia liczbe powtorzen";
+  }
+}
+
 class BlednaNazwa implements Exception {
   @override
   String toString(){
